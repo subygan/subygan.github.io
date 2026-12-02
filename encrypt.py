@@ -66,6 +66,10 @@ def main():
     password = sys.argv[1]
     directory_path = sys.argv[2]
 
+    if not password:
+        print("Error: Password must not be empty.")
+        sys.exit(1)
+
     if not os.path.isdir(directory_path):
         print(f"Error: The specified path '{directory_path}' is not a valid directory.")
         sys.exit(1)

@@ -1,32 +1,28 @@
 {{ define "main" }}
 <div class="suriya-blog-content">
-  <div class="content-area">
-    <div class="suriya-blog-content">
-      <div id="write">
-        <header>
-          <div class="page-header-icon undefined"><span class="icon">{{ .Params.emoji }}</span></div>
-          <h1 class="page-title">{{ .Title | lower }}</h1>
-          <p class="page-description">{{ .Description }}</p>
-        </header>
+  <div id="write">
+    <header>
+      <div class="page-header-icon undefined"><span class="icon">{{ .Params.emoji }}</span></div>
+      <h1 class="page-title">{{ .Title | lower }}</h1>
+      <p class="page-description">{{ .Description }}</p>
+    </header>
 
-        {{ if .Params.date }}
-        <p class="article-date">{{ .PublishDate.Format "January 2, 2006" }}</p>
-        {{ end }}
+    {{ if .Params.date }}
+    <p class="article-date">{{ .PublishDate.Format "January 2, 2006" }}</p>
+    {{ end }}
 
-        <div class="blender" id="blender"></div>
+    <div class="blender" id="blender"></div>
 
-        {{ with .GitInfo }}
-        <p class="article-date" style="color:grey">last update: {{ .AuthorDate.Format "2006-01-02" }}</p>
-        {{ end }}
+    {{ with .GitInfo }}
+    <p class="article-date" style="color:grey">last update: {{ .AuthorDate.Format "2006-01-02" }}</p>
+    {{ end }}
 
-        <!-- Dynamic content will be loaded here -->
-        <div id="dynamic-content"></div>
+    <!-- Dynamic content will be loaded here -->
+    <div id="dynamic-content"></div>
 
-        {{ .Content }}
+    {{ .Content }}
 
-        {{ partial "footer.html" . }}
-      </div>
-    </div>
+    {{ partial "footer.html" . }}
   </div>
 </div>
 

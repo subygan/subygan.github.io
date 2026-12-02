@@ -1,18 +1,19 @@
 const COOKIE_NAME = 'encrypted_content_password';
-const COOKIE_EXPIRY = 3 * 24 * 60 * 60 * 1000; // 7 days
+const COOKIE_EXPIRY = 3 * 24 * 60 * 60 * 1000; // 3 days
 const VALIDATION_STRING = "--- VALIDATION STRING ---";
 
 function getCookie(name) {
     const value = `; ${document.cookie}`;
     const parts = value.split(`; ${name}=`);
-    if (parts.length === 2) return parts.pop().split(';').shift();
+    if (parts.length === 2) return decodeURIComponent(parts.pop().split(';').shift());
 }
 
 function setCookie(name, value, expiryMs) {
     const date = new Date();
     date.setTime(date.getTime() + expiryMs);
     const expires = "expires=" + date.toUTCString();
-    document.cookie = name + "=" + value + ";" + expires + ";path=/";
+    const secure = location.protocol === 'https:' ? ";Secure" : "";
+    document.cookie = name + "=" + encodeURIComponent(value) + ";" + expires + ";path=/;SameSite=Lax" + secure;
 }
 
 function decryptContent(encryptedContent, password) {
@@ -40,7 +41,7 @@ function showPasswordPrompt() {
         position: 'fixed',
         top: '0',
         left: '0',
-        width: '800%',
+        width: '100%',
         height: '100%',
         backgroundColor: 'rgba(0, 0, 0, 0.5)',
         display: 'flex',
