@@ -8,18 +8,22 @@
   const EXPANDED_KEY = 'sidebar-expanded-sections';
   const stored = sessionStorage.getItem(EXPANDED_KEY);
   if (stored) {
-    const expandedSections = JSON.parse(stored);
-    // Create style element to pre-expand sections (will be removed after JS takes over)
-    const style = document.createElement('style');
-    style.id = 'sidebar-init-styles';
-    let css = '';
-    expandedSections.forEach(function(section) {
-      css += '.sidebar-nav-arrow[data-section="' + section.replace(/"/g, '\\"') + '"] { opacity: 1; }\n';
-      css += '.sidebar-nav-arrow[data-section="' + section.replace(/"/g, '\\"') + '"] svg { transform: rotate(90deg); }\n';
-      css += '.sidebar-nav-submenu[data-parent="' + section.replace(/"/g, '\\"') + '"] { max-height: 5000px; margin-top: 0.25rem; }\n';
-    });
-    style.textContent = css;
-    document.head.appendChild(style);
+    try {
+      const expandedSections = JSON.parse(stored);
+      if (Array.isArray(expandedSections)) {
+        // Create style element to pre-expand sections (will be removed after JS takes over)
+        const style = document.createElement('style');
+        style.id = 'sidebar-init-styles';
+        let css = '';
+        expandedSections.forEach(function(section) {
+          css += '.sidebar-nav-arrow[data-section="' + String(section).replace(/"/g, '\\"') + '"] { opacity: 1; }\n';
+          css += '.sidebar-nav-arrow[data-section="' + String(section).replace(/"/g, '\\"') + '"] svg { transform: rotate(90deg); }\n';
+          css += '.sidebar-nav-submenu[data-parent="' + String(section).replace(/"/g, '\\"') + '"] { max-height: 5000px; margin-top: 0.25rem; }\n';
+        });
+        style.textContent = css;
+        document.head.appendChild(style);
+      }
+    } catch (e) {}
   }
 })();
 </script>
@@ -131,7 +135,7 @@
     // Progress bar
     window.addEventListener('scroll', function() {
       const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrollPosition = (window.scrollY / docHeight) * 100;
+      const scrollPosition = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
       document.getElementById('progress-bar').style.width = scrollPosition + '%';
 
       // Show/hide back to top button
@@ -161,7 +165,13 @@
 
       function getExpandedSections() {
         const stored = sessionStorage.getItem(EXPANDED_KEY);
-        return stored ? JSON.parse(stored) : [];
+        if (!stored) return [];
+        try {
+          const parsed = JSON.parse(stored);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
       }
 
       function saveExpandedSections(sections) {
@@ -245,7 +255,7 @@
             // Find the arrow for this submenu
             const parentPath = parent.getAttribute('data-parent');
             if (parentPath) {
-              const parentArrow = document.querySelector('.sidebar-nav-arrow[data-section="' + parentPath + '"]');
+              const parentArrow = document.querySelector('.sidebar-nav-arrow[data-section="' + parentPath.replace(/"/g, '\\"') + '"]');
               if (parentArrow) {
                 parentArrow.classList.add('expanded');
 

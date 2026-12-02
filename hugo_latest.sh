@@ -1,25 +1,30 @@
+#!/usr/bin/env bash
 # hugo_latest.sh
 # Find the latest Hugo from GitHub
+set -euo pipefail
+
 echo '🐹 Starting Hugo Install / Update 🐹'
 echo '      Note: Please be sure to have curl and grep installed'
 echo ''
 
-url=$(curl -s "https://api.github.com/repositories/11180687/releases/latest" | grep -o 'https://.*hugo_extended.*_macOS-64bit.tar.gz')
-echo '✅ Found latest version'
+url=$(curl -fsSL "https://api.github.com/repositories/11180687/releases/latest" | grep -oE 'https://[^"]+hugo_extended[^"]+(darwin-universal|macOS-64bit)\.tar\.gz' | head -n 1 || true)
+if [ -z "$url" ]; then
+  echo '❌ Failed to find latest Hugo macOS extended release URL' >&2
+  exit 1
+fi
+echo "✅ Found latest version: $url"
 
-curl -s $url -L -o hugo_latest.tar.gz
-echo '✅ Download complete: ' $url
+tmp_archive=$(mktemp /tmp/hugo_latest.XXXXXX.tar.gz)
+trap 'rm -f "$tmp_archive"' EXIT
 
-tar -zxf hugo_latest.tar.gz -C /usr/local/bin
-rm /usr/local/bin/README.md
-rm /usr/local/bin/LICENSE
-echo '✅ Extracted to /usr/local/bin'
+curl -fsSL "$url" -o "$tmp_archive"
+echo '✅ Download complete'
 
-rm hugo_latest.tar.gz
-echo '✅ Removed downloaded artifacts'
+tar -zxf "$tmp_archive" -C /usr/local/bin hugo
+echo '✅ Extracted hugo to /usr/local/bin'
 
 echo ''
-echo '👉 Current Version' $(hugo version)
+echo '👉 Current Version:' "$(hugo version)"
 
 echo ''
 echo '🎉🎉🎉 Happy Hugo-ing! 🎉🎉🎉'
