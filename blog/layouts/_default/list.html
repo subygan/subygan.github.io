@@ -1,54 +1,41 @@
 {{ define "main" }}
-<main>
+<div class='suriya-blog-content'>
 
-    <div class='suriya-blog-content'>
-
-        <div id='write' class=''>
-            <header>
-
-                <div class="page-header-icon undefined"><span class="icon">{{ .Params.emoji }}</span></div>
-                <h1 class="page-title">{{ .Title | lower }}</h1>
-            </header>
-            <div class="blender" id="blender"></div>
-            {{ partial "header.html" . }}
-            {{ .Content }}
-            <h2>posts</h2>
-                <!-- Ranges through content/posts/*.md -->
-                {{ range .Pages }}
-
-                {{ if .Title }}
-                <h3>
-                    <a href="{{.Permalink}}">
-                    {{ if .Params.emoji }}
-                    {{ .Params.emoji }} &nbsp;
-                        &nbsp;&nbsp;&nbsp;{{.Title | lower }}
-                    {{ end }}
-                    {{ if .Params.date }}
-                        ,  {{.PublishDate.Format "Jan 2,'06"}}&nbsp;
-                    {{end}}
-                        &nbsp;</a>
-                </h3>
-                {{ if .Pages }}
-                <ul class="page-list-sub">
-                {{ range .Pages }}
-                    <li><a href="{{.Permalink}}">
-                        {{ if .Params.emoji }}
-                        {{ .Params.emoji }} &nbsp;
-                        &nbsp;&nbsp;&nbsp;{{.Title | lower }}
-                        {{ end }}
-                        {{ if .Params.date }}
-                        ,  {{.PublishDate.Format "Jan 2,'06"}}&nbsp;
-                        {{end}}
-                    </a></li>
-                {{ end }}
-                </ul>
-                {{ end }}
-
-                {{ end }}
-                {{ end }}
-            </ul>
-        </div>
-            {{ partial "footer.html" . }}
-            {{ partial "scripts.html" . }}
-</main>
+    <div id='write' class=''>
+        <header>
+            <div class="page-header-icon undefined"><span class="icon">{{ .Params.emoji }}</span></div>
+            <h1 class="page-title">{{ .Title | lower }}</h1>
+        </header>
+        <div class="blender" id="blender"></div>
+        {{ .Content }}
+        <h2>posts</h2>
+        <!-- Ranges through content/posts/*.md -->
+        {{ range .Pages }}
+        {{ if .Title }}
+        <h3>
+            <a href="{{ .Permalink }}">
+            {{- if .Params.emoji }}{{ .Params.emoji }}&nbsp;&nbsp;&nbsp;&nbsp;{{ end -}}
+            {{ .Title | lower }}
+            {{- if .Params.date }}, {{ .PublishDate.Format "Jan 2,'06" }}&nbsp;{{ end -}}
+            &nbsp;</a>
+        </h3>
+        {{ if .Pages }}
+        <ul class="page-list-sub">
+        {{ range .Pages }}
+            {{ if .Title }}
+            <li><a href="{{ .Permalink }}">
+                {{- if .Params.emoji }}{{ .Params.emoji }}&nbsp;&nbsp;&nbsp;&nbsp;{{ end -}}
+                {{ .Title | lower }}
+                {{- if .Params.date }}, {{ .PublishDate.Format "Jan 2,'06" }}&nbsp;{{ end -}}
+            </a></li>
+            {{ end }}
+        {{ end }}
+        </ul>
+        {{ end }}
+        {{ end }}
+        {{ end }}
+        {{ partial "footer.html" . }}
+        {{ partial "scripts.html" . }}
+    </div>
+</div>
 {{ end }}

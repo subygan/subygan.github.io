@@ -1,4 +1,4 @@
-{{ $headings := findRE "<h[2-4].*?>(.|\n])+?</h[2-4]>" .Content }}
+{{ $headings := findRE "<h[2-4].*?>[\\s\\S]+?</h[2-4]>" .Content }}
 {{ if gt (len $headings) 1 }}
 <aside class="toc-wrapper">
   <div class="toc">
@@ -7,7 +7,11 @@
       {{ range $headings }}
         {{ $heading := . }}
         {{ $level := substr $heading 2 1 }}
-        {{ $id := replaceRE "<h[2-4].*?id=\"([^\"]+)\".*" "$1" $heading }}
+        {{ $idAttr := index (findRE `id="[^"]+"` $heading 1) 0 }}
+        {{ $id := "" }}
+        {{ if $idAttr }}
+          {{ $id = replaceRE `^id="([^"]+)"$` "$1" $idAttr }}
+        {{ end }}
         {{ $text := replaceRE "<[^>]+>" "" $heading }}
         {{ $text := replaceRE "\\s+" " " $text }}
         {{ $text := strings.TrimSpace $text }}

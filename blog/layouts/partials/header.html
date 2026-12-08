@@ -83,8 +83,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@suriya">
-  <meta name="twitter:creator" content="@suriya">
+  <meta name="twitter:site" content="@subygan">
+  <meta name="twitter:creator" content="@subygan">
   {{ if .IsHome }}
   <meta name="twitter:title" content="{{ .Site.Title }} - Technical Writing & Life">
   {{ else }}
@@ -109,8 +109,13 @@
   {{ $style := $sass | css.Sass | resources.Fingerprint }}
   <link rel="stylesheet" href="{{ $style.Permalink }}" integrity="{{ $style.Data.Integrity }}" crossorigin="anonymous">
     <link rel="icon" type="image/png" href="/assets/images/favicon.png">
-  {{ range .AlternativeOutputFormats -}}
+  {{ with site.Home.OutputFormats.Get "RSS" -}}
   {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
+  {{ end -}}
+  {{ if not .IsHome -}}
+  {{ with .OutputFormats.Get "RSS" -}}
+  {{ printf `<link rel="%s" type="%s" href="%s" title="%s — %s" />` .Rel .MediaType.Type .Permalink $.Title $.Site.Title | safeHTML }}
+  {{ end -}}
   {{ end -}}
   {{ if .Params.mathjax }}{{ partial "mathjax.html" . }}{{ end }}
 
@@ -129,7 +134,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.js"></script>
 
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/contrib/auto-render.min.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", function() {
           renderMathInElement(document.body, {
@@ -144,75 +149,60 @@
 
   <!-- JSON-LD Structured Data -->
   {{ if .IsHome }}
+  {{- $websiteLD := dict
+      "@context" "https://schema.org"
+      "@type" "WebSite"
+      "name" .Site.Title
+      "url" .Site.BaseURL
+      "description" "Suriya Ganesh's personal website featuring technical writing, essays, book notes, and life updates."
+      "author" (dict "@type" "Person" "name" "Suriya Ganesh" "url" .Site.BaseURL)
+  -}}
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "{{ .Site.Title }}",
-    "url": "{{ .Site.BaseURL }}",
-    "description": "Suriya Ganesh's personal website featuring technical writing, essays, book notes, and life updates.",
-    "author": {
-      "@type": "Person",
-      "name": "Suriya Ganesh",
-      "url": "{{ .Site.BaseURL }}"
-    }
-  }
+  {{ $websiteLD | jsonify (dict "noHTMLEscape" true) | safeJS }}
   </script>
+  {{- $personLD := dict
+      "@context" "https://schema.org"
+      "@type" "Person"
+      "name" "Suriya Ganesh"
+      "url" .Site.BaseURL
+      "sameAs" (slice
+        "https://github.com/subygan"
+        "https://x.com/subygan"
+        "https://www.linkedin.com/in/suriya-ganesh/"
+        "https://scholar.google.com/citations?user=G0CscfQAAAAJ"
+        "https://orcid.org/0000-0002-4702-5219"
+      )
+      "jobTitle" "Software Engineer"
+      "description" "Technical writer and software engineer passionate about systems, ML, and building things."
+  -}}
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Suriya Ganesh",
-    "url": "{{ .Site.BaseURL }}",
-    "sameAs": [
-      "https://github.com/subygan",
-      "https://twitter.com/suriya",
-      "https://linkedin.com/in/suriyaganesh",
-      "https://scholar.google.com/citations?user=G0CscfQAAAAJ",
-      "https://orcid.org/0000-0002-4702-5219"
-    ],
-    "jobTitle": "Software Engineer",
-    "description": "Technical writer and software engineer passionate about systems, ML, and building things."
-  }
+  {{ $personLD | jsonify (dict "noHTMLEscape" true) | safeJS }}
   </script>
   {{ else if .IsPage }}
+  {{- $articleDesc := cond (ne .Params.description nil) .Params.description (.Summary | plainify | truncate 160) -}}
+  {{- $articleImg := cond (ne .Params.image nil) $ogImage ("/assets/images/surya.png" | absURL) -}}
+  {{- $authorObj := dict "@type" "Person" "name" "Suriya Ganesh" "url" .Site.BaseURL -}}
+  {{- $publisherObj := dict "@type" "Person" "name" "Suriya Ganesh" "logo" (dict "@type" "ImageObject" "url" ("/assets/images/surya.png" | absURL)) -}}
+  {{- $articleLD := dict
+      "@context" "https://schema.org"
+      "@type" (cond (eq .Section "tech") "TechArticle" "Article")
+      "headline" .Title
+      "description" $articleDesc
+      "author" $authorObj
+      "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+      "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+      "publisher" $publisherObj
+      "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+      "image" $articleImg
+      "articleSection" .Section
+      "wordCount" .WordCount
+      "inLanguage" .Site.LanguageCode
+  -}}
+  {{- with .Params.tags -}}
+    {{- $articleLD = merge $articleLD (dict "keywords" (delimit . ", ")) -}}
+  {{- end -}}
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "{{ if eq .Section "tech" }}TechArticle{{ else }}Article{{ end }}",
-    "headline": "{{ .Title }}",
-    "description": "{{ if .Params.description }}{{ .Params.description }}{{ else }}{{ .Summary | plainify | truncate 160 }}{{ end }}",
-    "author": {
-      "@type": "Person",
-      "name": "Suriya Ganesh",
-      "url": "{{ .Site.BaseURL }}"
-    },
-    "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
-    "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}",
-    "publisher": {
-      "@type": "Person",
-      "name": "Suriya Ganesh",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "{{ "/assets/images/surya.png" | absURL }}"
-      }
-    },
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": "{{ .Permalink }}"
-    },
-    {{ if .Params.image }}
-    "image": "{{ $ogImage }}",
-    {{ else }}
-    "image": "{{ "/assets/images/surya.png" | absURL }}",
-    {{ end }}
-    {{ if .Params.tags }}
-    "keywords": "{{ delimit .Params.tags ", " }}",
-    {{ end }}
-    "articleSection": "{{ .Section }}",
-    "wordCount": {{ .WordCount }},
-    "inLanguage": "{{ .Site.LanguageCode }}"
-  }
+  {{ $articleLD | jsonify (dict "noHTMLEscape" true) | safeJS }}
   </script>
   {{ end }}
 

@@ -14,6 +14,7 @@ These are the things that I am interested in learning.
 
 ## ml (~85–145 h)
 - [Karpathy Zero to Hero](https://karpathy.ai/zero-to-hero.html) — ~40–60 h coding along (~16 h watch-only)
+- [rlvr](https://rlvrbook.com/)
 - [illustrated transformers](https://jalammar.github.io/illustrated-transformer/)
 - [RL on wordle](https://charbull.github.io/wordle-lora-rl/) — ~1 h read; ~6–10 h to reproduce
 - [RL on 2048](https://colab.research.google.com/github/openai/gpt-oss/blob/main/examples/reinforcement-fine-tuning.ipynb) — ~3–5 h (mostly training runs)
@@ -23,21 +24,21 @@ These are the things that I am interested in learning.
 
 ## cuda (~110–200 h)
 
-- [leetgpu](leetgpu.com) — ~30–60 h (50+ problems)
+- [leetgpu](https://leetgpu.com) — ~30–60 h (50+ problems)
 - [tensara](https://tensara.org/) — ~20–40 h (open-ended perf tuning)
-- [programming massively parallel processors] — ~60–100 h (580 pp + exercises)
+- Programming Massively Parallel Processors — ~60–100 h (580 pp + exercises)
 
 ### cuda misc (~35–55 h)
 - [How to Optimize a CUDA Matmul Kernel for cuBLAS-like Performance](http://siboehm.com/articles/22/CUDA-MMM) — ~2–3 h
 - [Outperforming cuBLAS on H100: a Worklog](http://cudaforfun.substack.com/p/outperforming-cublas-on-h100-a-worklog) — ~1.5–2.5 h
 - [Defeating Nondeterminism in LLM Inference:](http://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) — ~1–1.5 h
 - [Making Deep Learning go Brrrr From First Principles: ](http://horace.io/brrr_intro.html) — ~1–1.5 h
-- [Transformer Inference Arithmetic:]( http://kipp.ly/transformer-inference-arithmetic/) — ~2–3 h (with the end exercises)
+- [Transformer Inference Arithmetic:](http://kipp.ly/transformer-inference-arithmetic/) — ~2–3 h (with the end exercises)
 - [Domain specific architectures for AI inference](http://fleetwood.dev/posts/domain-specific-architectures) — ~1.5–2.5 h
 - [A postmortem of three recent issues:](http://anthropic.com/engineering/a-postmortem-of-three-recent-issues) — ~45 min
-- [How To Scale Your Model:] (http://jax-ml.github.io/scaling-book/) — ~7–10 h read; ~25–40 h with exercises
-- [The Ultra-Scale Playbook:] (http://huggingface.co/spaces/nanotron/ultrascale-playbook) — ~15–25 h
-- [The Case for Co-Designing Model Architectures with Hardware:]( http://arxiv.org/abs/2401.14489 ) — ~1.5–2.5 h
+- [How To Scale Your Model:](http://jax-ml.github.io/scaling-book/) — ~7–10 h read; ~25–40 h with exercises
+- [The Ultra-Scale Playbook:](http://huggingface.co/spaces/nanotron/ultrascale-playbook) — ~15–25 h
+- [The Case for Co-Designing Model Architectures with Hardware:](http://arxiv.org/abs/2401.14489) — ~1.5–2.5 h
 
 
 ## shaders (~16–32 h)

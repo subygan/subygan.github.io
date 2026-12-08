@@ -96,10 +96,15 @@ async function get(name, env, ctx) {
 
 function corsHeaders(req, env) {
   const origin = req.headers.get("Origin");
-  const allowed = env.ALLOWED_ORIGINS.split(",").map((s) => s.trim());
+  const allowed = (env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
   const h = { Vary: "Origin" };
   if (origin && allowed.includes(origin)) h["Access-Control-Allow-Origin"] = origin;
   return h;
+}
+
+function isDegraded(payload, isAll) {
+  const entries = isAll ? Object.values(payload) : [payload];
+  return entries.some((e) => !e || e.data == null || e.stale);
 }
 
 export default {
@@ -110,7 +115,8 @@ export default {
 
     const path = new URL(req.url).pathname.replace(/^\/+|\/+$/g, "");
     let body;
-    if (path === "all") {
+    const isAll = path === "all";
+    if (isAll) {
       const names = Object.keys(sources);
       const entries = await Promise.all(names.map((n) => get(n, env, ctx)));
       body = Object.fromEntries(names.map((n, i) => [n, entries[i]]));
@@ -120,8 +126,11 @@ export default {
       return new Response("try /all, /duolingo or /monkeytype\n", { status: 404, headers: cors });
     }
 
+    const cacheControl = isDegraded(body, isAll)
+      ? "no-store"
+      : `public, max-age=${env.TTL_SECONDS}`;
     return Response.json(body, {
-      headers: { ...cors, "Cache-Control": `public, max-age=${env.TTL_SECONDS}` },
+      headers: { ...cors, "Cache-Control": cacheControl },
     });
   },
 };
