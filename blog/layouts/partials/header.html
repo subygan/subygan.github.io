@@ -83,8 +83,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@suriya">
-  <meta name="twitter:creator" content="@suriya">
+  <meta name="twitter:site" content="@subygan">
+  <meta name="twitter:creator" content="@subygan">
   {{ if .IsHome }}
   <meta name="twitter:title" content="{{ .Site.Title }} - Technical Writing & Life">
   {{ else }}
@@ -109,8 +109,13 @@
   {{ $style := $sass | css.Sass | resources.Fingerprint }}
   <link rel="stylesheet" href="{{ $style.Permalink }}" integrity="{{ $style.Data.Integrity }}" crossorigin="anonymous">
     <link rel="icon" type="image/png" href="/assets/images/favicon.png">
-  {{ range .AlternativeOutputFormats -}}
+  {{ with site.Home.OutputFormats.Get "RSS" -}}
   {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
+  {{ end -}}
+  {{ if not .IsHome -}}
+  {{ with .OutputFormats.Get "RSS" -}}
+  {{ printf `<link rel="%s" type="%s" href="%s" title="%s — %s" />` .Rel .MediaType.Type .Permalink $.Title $.Site.Title | safeHTML }}
+  {{ end -}}
   {{ end -}}
   {{ if .Params.mathjax }}{{ partial "mathjax.html" . }}{{ end }}
 
@@ -162,8 +167,8 @@
       "url" .Site.BaseURL
       "sameAs" (slice
         "https://github.com/subygan"
-        "https://twitter.com/suriya"
-        "https://linkedin.com/in/suriyaganesh"
+        "https://x.com/subygan"
+        "https://www.linkedin.com/in/suriya-ganesh/"
         "https://scholar.google.com/citations?user=G0CscfQAAAAJ"
         "https://orcid.org/0000-0002-4702-5219"
       )
