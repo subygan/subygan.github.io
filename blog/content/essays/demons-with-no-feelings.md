@@ -1,6 +1,6 @@
 ---
 emoji: 👹
-title: Can't win against emotionless demons with passion.
+title: faceless demons
 description: or care less about the battles and focus on the war
 image: /assets/images/myth-of-sisyphus.webp
 imageFull: true
