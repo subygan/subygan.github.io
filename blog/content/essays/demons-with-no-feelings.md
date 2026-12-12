@@ -37,10 +37,10 @@ in a lot of cases these demons take the form of, "corporations", "government", "
 obviously a customer is person with a story, life and love. but "customers" as a collective are faceless and they don't really care about you, your product or your ideas, being angry at customers or processes is similar to being angry at the book or a course because you couldn't complete it. Gustave Le Bon has a great book called, "The Crowd: A study of the popular mind". he goes into details of how crowds/mobs can stay irrational even though the individuals themselves rational operators, highly recommend.
 
 
-martin buber splits every relationship into two kinds. I-Thou, where the relationship is human to human. and I-It, where the other is an object you use, measure, or route around. [^buber] the point isn't that I-It is evil, most of the day runs on an "it" relationship. the two ideas are not interchangeable, and misfiling one as the other is where damage happens.
+[martin buber’s I and Thou](/books/i.thou) splits every relationship into two kinds. I-Thou, where the relationship is human to human. and I-It, where the other is an object you use, measure, or route around. [^buber] the point isn't that I-It is evil, most of the day runs on an "it" relationship. distinguishing between the two ideas is very important because, it lets you define the boundary between yourself and the opposing entity.
 
 
-a demon is just an It that you have mistaken for a Thou.
+ultimately a demon is just an It that you have mistaken for a Thou.
 
 
 this is cute account of Larry Ellison by bryan cantrill:
@@ -50,13 +50,14 @@ this is cute account of Larry Ellison by bryan cantrill:
 > Bryan Cantrill, *Fork Yeah! The Rise and Development of illumos* [^cantrill]
 
 
-your relationship with larry ellison, or taylor swift, is I-It by default. they don't know / care you exist. whatever you send in that direction, admiration or rage or a sense of betrayal are pointless. the man is a person somewhere, to someone. he is not a person to you.
+your relationship with larry ellison, or taylor swift, is I-It by default. they don't know / care you exist. whatever you send in that direction, admiration or rage or a sense of betrayal are pointless. they are a person somewhere, to someone. just not a person to you.
 
 
 what hurts you is expecting the thing to respond kindly.
 
 
-the point is to pick the battle, know what it is you're fighting. do not mistake the relationship with the machinery to be an I-thou, when what is really happening is an I-It. there is only the end goal and it is fine to work around the machinery and move towards the goal. but expecting love from a machinery that has no love to give is setting oneself up for failure.
+the point is to pick the battle, know what it is you're fighting. do not mistake the relationship with the machinery to be an I-thou, when what is really happening is an I-It. there is only the end goal and it is fine to work around the machinery and move towards the goal. but expecting love from a machinery that has no love to give is setting oneself up for failure. it is quite easy to become brittle to failures, because you expect the machinery to respond kindly to your suffering. when in reality, the machinery has no mechanism to understand your misery
+
 
 
 this is roughly the mental model I have towards work & life. i commit myself to the work and the small bets I'm taking, there is going to be infinite kafkaesque nightmare to passthrough before the signs of success appear. but going at the problem with more emotion is the wrong way to solve the problem, because when the faceless demon does it's thing, it'll be harder to recover. always leave enough energy and emotion, to comeback to the problem when it feels impossible.
