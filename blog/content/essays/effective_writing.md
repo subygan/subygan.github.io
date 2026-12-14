@@ -16,7 +16,7 @@ It helps crystallize my ideas, understand complex stuff, etc. Often times even r
 So it means a lot to me that I improve my writing for other people to understand and operate.
 
 
-# notes from larry's lecture
+# notes from Larry McEnerney's lecture
 
 handouts are [here](/writing_uchicago.pdf)
 
@@ -150,7 +150,7 @@ Use of an academic writing to change someone's perspective.
 
 
 A professor's knowledge is not about how much she knows.
-Leotard says knowledge is not about what they have in their head. But what they've done in the space between heads.
+Lyotard says knowledge is not about what they have in their head. But what they've done in the space between heads.
 
 Revealing the inside of your head is not the idea. 
 

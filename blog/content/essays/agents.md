@@ -1,70 +1,62 @@
 ---
 title: (mostly) successful cases of software rewrites with agents in 2026
 emoji: 🎲
-description: skillful orchestrators are able to deploy teams of agents to fold time multi-year projects into a few weeks.
+description: skillful orchestrators are able to deploy teams of agents to compress multi-year projects into a few weeks.
 date: 2026-02-26
 location: springhill, nashville
 layout: base
 tags: ["essay", "tech", "software"]
 ---
 
-In the past few weeks there have been examples of successful agent usage at a shocking scale. some in production no less.
+Throughout 2026 there have been examples of successful agent usage at a shocking scale, some in production no less. *(originally written in Feb 2026; updated as new cases land.)*
 
-## [bun](bun.sh)
+## [bun](https://bun.sh)
 
-Jarred Sumner, the super talented founder of Bun. basically rewrote bun in rust in [this PR](https://github.com/oven-sh/bun/pull/30412). It was a `+1,009,257 -4,024` line change PR. that basically worked on all the tests and he merged it.
+Jarred Sumner, the founder of Bun, ported Bun from Zig to Rust in [this PR](https://github.com/oven-sh/bun/pull/30412). it was a `+1,009,257 -4,024` line change that passed the full test suite across platforms, and he merged it.
 
-
-This is crazy because, bun is a super impressive runtime 
-
+this is crazy because bun is a serious, performance-obsessed runtime — porting ~1M lines of systems code without regressing benchmarks or breaking the test suite would normally be a multi-year risk most teams wouldn't even consider.
 
 ## [ladybird](https://ladybird.org/)
 
-after struggling with swift in the browser for a year or so. andreas kling the bdfl for ladybird concluded it was [not worth pursuing swift](https://github.com/LadybirdBrowser/ladybird/issues/933). it was such a rebellious choice at the time for a browser. but ffi in swift needs a ton of working it seems like.
+after struggling with swift in the browser for a year or so, andreas kling (the bdfl for ladybird) concluded it was [not worth pursuing swift](https://github.com/LadybirdBrowser/ladybird/issues/933). it was a rebellious choice for a browser at the time, but ffi in swift still needs a ton of work.
 
+after this, andreas and the team decided to accept rust as a possibility since chrome and firefox already have rust in their codebases, and they ported [libJS](https://github.com/LadybirdBrowser/ladybird/tree/master/Libraries/LibJS), a core part of ladybird.
 
-after this andreas and team decided to accept rust as a possibility as chrome and firefox already have rust in their codebase. and they ported the [libJS](https://github.com/LadybirdBrowser/ladybird/tree/master/Libraries/LibJS) which is a core part of ladybird.
+> The lexer, parser, AST, and bytecode generator are relatively self-contained and have extensive test coverage through test262, which made them a natural starting point.
 
->The lexer, parser, AST, and bytecode generator are relatively self-contained and have extensive test coverage through test262, which made them a natural starting point.
+this was such a wise choice because andreas also had a target format that needed to be byte-accurate, which meant there was no room for agents to slop. there is only one correct solution; everything else can be discarded.
 
-it is such a wise choice because andreas also has a target format that needs to be byte accurate as well. which means there is no way for the agents to slop. There is only one correct solution everything else can be discarded.
-
-
-the entire port took about 2 weeks. and 20K lines of rust. which results in byte to byte accurate output. and there is no noticable performance regression found. which is important.
-
-
+the entire port took about 2 weeks and 20K lines of rust, resulting in byte-for-byte accurate output with no noticeable performance regression.
 
 [blog](https://ladybird.org/posts/adopting-rust/)
 
-
 [code](https://github.com/LadybirdBrowser/ladybird/pull/8104)
-
 
 ## [cloudflare](https://www.cloudflare.com/)
 
 an engineering manager from cloudflare rebuilt Next.js on top of vite using a team of ai agents.
 
-the key things here were,
+the key things here were:
 
-- this has been sort of scoped and tried before in some form other with projects such as opennext and others
-- this might've taken a few engineers a few months to a year to get to this level of accuracy
+- this had been scoped and tried before in some form or other with projects like opennext
+- getting to this level of accuracy would normally have taken a few engineers several months to a year
 
-the team also had a few things going for them.
+the team also had a few things going for them:
 
-- Next.js is well-specified. It has extensive documentation
-- Next.js has an elaborate test suite.
-- Vite is an excellent foundation. and there has been different platforms supported on top of vite
+- Next.js is well-specified and has extensive documentation
+- Next.js has an elaborate test suite
+- Vite is an excellent foundation, with multiple platforms already supported on top of it
 
-The process was like this,
+the process looked like this:
 
 1. Define a task ("implement the next/navigation shim with usePathname, useSearchParams, useRouter").
 2. Let the AI write the implementation and tests.
 3. Run the test suite.
 4. If tests pass, merge. If not, give the AI the error output and let it iterate.
 
-in a loop
+in a loop.
 
-a few things that caught my attention were,
+a few things that caught my attention:
 
 > Most abstractions in software exist because humans need help. We couldn't hold the whole system in our heads, so we built layers to manage the complexity for us. Each layer made the next person's job easier....
 >
@@ -72,22 +64,17 @@ a few things that caught my attention were,
 
 [blog](https://blog.cloudflare.com/vinext/)
 
-
 [code](https://github.com/cloudflare/vinext?tab=readme-ov-file)
 
-##  [anthropic](https://www.anthropic.com/)
+## [anthropic](https://www.anthropic.com/)
 
-Nicholas Carlini from Anthropic ran parallel agents in a "clean room" environment (no internet) with only the rust standard library and reference c implementation to build
+Nicholas Carlini from Anthropic ran 16 parallel agents in a "clean room" environment (no internet) with only the rust standard library and GCC as a reference oracle to build a working C compiler from scratch in rust — roughly 100K lines of code capable of compiling Linux 6.9, PostgreSQL, Redis, SQLite, and FFmpeg.
 
+for reference, gcc has been worked on since 1987, with millions of hours of developer time behind it. while this compiler doesn't match gcc's decades of optimizations or code generation quality, getting a clean-room multi-agent team to compile real-world C codebases in two weeks is still wild.
 
-for reference, the gcc compiler is being worked on 1987, with millions of hours of developer time to create it. although a developer 
-
-
-while there are limitations to this implementation. this is a clear sign of things to come. In the hands of a more subject matter expert, i have no doubt that the results will be a lot more cooler.
-
+while there are real limitations to this implementation, it is a clear sign of things to come. in the hands of a compiler specialist, i have no doubt that the results will be a lot cooler.
 
 [blog](https://www.anthropic.com/engineering/building-c-compiler)
-
 
 [code](https://github.com/anthropics/claudes-c-compiler)
 
@@ -114,17 +101,15 @@ it follows the same recipe as the others. it's a pass-by-pass port of the existi
 [code](https://github.com/react/react/pull/36173)
 
 
-# interesting things in common:
+## interesting things in common
 
+- each of these projects was clearly scoped ahead of time with a deep level of detail — in most cases they were reimplementations, making it easier to break the project into well-defined tasks for the agents.
+- there were extensive test suites giving clear, automated feedback on what was working and what wasn't.
+- individual sandboxed environments for each task enabled agents to work independently and resolve merge conflicts without stepping on each other.
+- all dependencies were locked, so the agents' only goal was converging on test compatibility rather than chasing shifting dependencies.
 
-- each of these projects are clearly scoped ahead of time with a much deeper level of detail, in most cases they were reimplementations. which makes it easier to break the project into more reasonable tasks for the agent
-- there were extensive test cases, which can give clear feedback to the agents on what is working and what is not.
-- individual sandboxed enviroments for each task. enable each agent to be independent of their works as much as possible and resolve merge conflicts with agents.
-- all the dependencies are locked and the only goal of the agents is to move towards compatibility with the tests. if the dependencies were also being shuffled around by agents it creates more uncertainty.
-
-
-all of these feel obvious in hindsight. but are quite hard to replicate and is only applicable for a very narrow set of software system. because a lot of software problems, 
+all of these feel obvious in hindsight, but they are hard to replicate and apply only to a narrow set of software systems, because most software problems:
 
 - do not have such extensive tests.
-- it's unclear what shape the problem is and how to start solving it.
-- the agents add slop to an ambiguous problem causing more confusion.
+- have unclear problem shapes, making it hard to even know where to start.
+- let agents introduce slop into ambiguous specs, creating more confusion than progress.

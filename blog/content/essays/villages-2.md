@@ -7,7 +7,7 @@ layout: base
 tags: ["essay", "villages"]
 ---
 
-> **A note from older me:** I don't believe these strongly anymore. I was young and full of misdirected energy. I'm keeping this blog instead of rewriting history. I still believe the core issues and observations are true.
+> **A note from older me:** The tone here is blunt and sweeping — I was young and angry when I wrote this. I'm keeping it as written instead of rewriting history; the underlying realities of caste discrimination I saw growing up are still real.
 
 Another huge misconception that I find is that people tend to imagine village people are these truly kind and helping people and that they live in harmony with their people. That it is full of naive people with clear, untainted minds.
 

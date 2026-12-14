@@ -81,8 +81,8 @@ layout: base
 > In juggling, you have to keep your eye on all the balls… but the most important ball is the one that's about to hit the ground.
 > ― Howard Stevenson
 
-> Also, learn something every day that will help you fight poverty and keep you in sparkling health.
-> ― Marcus Aurelius
+> Each day acquire something that will fortify you against poverty, against death, indeed against other misfortunes as well.
+> ― Seneca the Younger, *Moral Letters to Lucilius* (Letter 2)
 
 > As our island of knowledge grows, so does the shore of ignorance.
 > ― John A. Wheeler
