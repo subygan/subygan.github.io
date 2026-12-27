@@ -21,9 +21,14 @@ Email: suriyaganesh097 at gmail.com
 
 ### employment
 
+**Co-founder & CTO**
+**Parsec (Dasein Labs)**
+**2026 - present**
+*   Small language model lab backed by Antler.
+
 **Software Engineer**
 **Oxen.ai**
-**May 2025 - present**
+**May 2025 - 2026**
 *   VCS system for large datasets using rust.
 *   Deduplication for large files to increase commit overlap and diff in large blobs and data frames.
 *   My contributions to oxen FOSS cli and server can be found [here](https://www.google.com/search?q=oxen+FOSS+cli)

@@ -11,7 +11,7 @@ i'm an engineer who writes about infra, ML finetuning, and whatever rabbit hole 
 
 I write all my blogs by hand.
 
-currently at oxen.ai building lightning-fast version control and model finetuning. i publish under my full name, suriya ganesh ayyamperumal.
+currently at [parsec](https://parseclab.ai), building small language models. i publish under my full name, suriya ganesh ayyamperumal.
 
 i like meeting new people — say hi at suriyaganesh097 at gmail.com 🙂
 
