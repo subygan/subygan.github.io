@@ -155,28 +155,30 @@
       "name" .Site.Title
       "url" .Site.BaseURL
       "description" "Suriya Ganesh's personal website featuring technical writing, essays, book notes, and life updates."
-      "author" (dict "@type" "Person" "name" "Suriya Ganesh" "url" .Site.BaseURL)
+      "author" (dict "@id" "https://subygan.com/#person")
   -}}
   <script type="application/ld+json">
   {{ $websiteLD | jsonify (dict "noHTMLEscape" true) | safeJS }}
   </script>
-  {{- $personLD := dict
-      "@context" "https://schema.org"
-      "@type" "Person"
-      "name" "Suriya Ganesh"
-      "url" .Site.BaseURL
-      "sameAs" (slice
-        "https://github.com/subygan"
-        "https://x.com/subygan"
-        "https://www.linkedin.com/in/suriya-ganesh/"
-        "https://scholar.google.com/citations?user=G0CscfQAAAAJ"
-        "https://orcid.org/0000-0002-4702-5219"
-      )
-      "jobTitle" "Software Engineer"
-      "description" "Technical writer and software engineer passionate about systems, ML, and building things."
-  -}}
+  {{- $personLD := partial "schema-person.html" . | transform.Unmarshal -}}
+  {{- $personLD = merge (dict "@context" "https://schema.org") $personLD -}}
   <script type="application/ld+json">
   {{ $personLD | jsonify (dict "noHTMLEscape" true) | safeJS }}
+  </script>
+  {{ else if eq .Params.schema "profile" }}
+  {{- $profileLD := dict
+      "@context" "https://schema.org"
+      "@type" "ProfilePage"
+      "@id" (printf "%s#profile" .Permalink)
+      "url" .Permalink
+      "name" .Title
+      "inLanguage" .Site.LanguageCode
+      "mainEntity" (partial "schema-person.html" . | transform.Unmarshal)
+  -}}
+  {{- with .Description }}{{ $profileLD = merge $profileLD (dict "description" .) }}{{ end -}}
+  {{- with .Lastmod }}{{ $profileLD = merge $profileLD (dict "dateModified" (.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
+  <script type="application/ld+json">
+  {{ $profileLD | jsonify (dict "noHTMLEscape" true) | safeJS }}
   </script>
   {{ else if .IsPage }}
   {{- $articleDesc := cond (ne .Params.description nil) .Params.description (.Summary | plainify | truncate 160) -}}

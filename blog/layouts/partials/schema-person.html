@@ -1,0 +1,48 @@
+{{- /* Single source of truth for the Person entity. Referenced by @id from the homepage and /about/. */ -}}
+{{- $org := dict
+    "@type" "Organization"
+    "@id" "https://parseclab.ai/#organization"
+    "name" "Parsec"
+    "alternateName" "Dasein Labs"
+    "url" "https://parseclab.ai/"
+-}}
+{{- $backprop := dict
+    "@type" "Organization"
+    "@id" "https://backpropagate.ai/#org"
+    "name" "backpropagate.ai"
+    "url" "https://backpropagate.ai/"
+-}}
+{{- dict
+    "@type" "Person"
+    "@id" "https://subygan.com/#person"
+    "name" "Suriya Ganesh Ayyamperumal"
+    "alternateName" (slice "Surya Ganesh" "Suriya Ganesh" "subygan")
+    "url" "https://subygan.com/about/"
+    "image" "https://subygan.com/assets/images/surya.png"
+    "jobTitle" "Co-founder & CTO"
+    "worksFor" $org
+    "affiliation" (slice $org $backprop)
+    "alumniOf" (slice
+      (dict "@type" "CollegeOrUniversity" "name" "Carnegie Mellon University" "url" "https://www.cmu.edu/")
+      (dict "@type" "CollegeOrUniversity" "name" "Anna University" "url" "https://www.annauniv.edu/")
+    )
+    "knowsAbout" (slice "Small language models" "LLM post-training" "Machine learning" "Distributed systems" "Systems engineering" "Rust" "Go")
+    "identifier" (dict "@type" "PropertyValue" "propertyID" "ORCID" "value" "https://orcid.org/0000-0002-4702-5219")
+    "sameAs" (slice
+      "https://github.com/subygan"
+      "https://x.com/subygan"
+      "https://www.linkedin.com/in/suriya-ganesh/"
+      "https://subygan.substack.com/"
+      "https://substack.com/@subygan"
+      "https://www.crunchbase.com/person/surya-ganesh"
+      "https://wellfound.com/u/suriya-ganesh-ayyamperumal"
+      "https://scholar.google.com/citations?user=G0CscfQAAAAJ"
+      "https://orcid.org/0000-0002-4702-5219"
+      "https://arxiv.org/a/0000-0002-4702-5219"
+      "https://openalex.org/A5099380906"
+      "https://huggingface.co/subygan"
+      "https://www.kaggle.com/suriyaganesh"
+      "https://news.ycombinator.com/user?id=suriya-ganesh"
+    )
+  | jsonify (dict "noHTMLEscape" true)
+-}}
