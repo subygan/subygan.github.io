@@ -1,0 +1,34 @@
+{{- /*
+  SEO title fallback. Returns the page's own title when it has one.
+  Pages without a frontmatter title (untitled notes, submodule READMEs, blank stubs)
+  otherwise render "<title> | Suriya Ganesh</title>". For those, derive a
+  human-readable title, in order, from:
+    1. the first Markdown heading in the page body,
+    2. the file name (or the parent folder for README / index files).
+  This only affects <head> metadata; the visible page heading is untouched.
+*/ -}}
+{{- $title := strings.TrimSpace (.Title | default "") -}}
+{{- if not $title -}}
+  {{- $raw := .RawContent | default "" -}}
+  {{- $raw = replaceRE "(?s)<!--.*?-->" "" $raw -}}
+  {{- $raw = replaceRE `(?m)^\[//\]:.*$` "" $raw -}}
+  {{- with findRE "(?m)^#{1,6}[ \t]+(.+?)[ \t]*#*[ \t]*$" $raw 1 -}}
+    {{- $h := index . 0 -}}
+    {{- $h = replaceRE "^#{1,6}[ \t]+" "" $h -}}
+    {{- $h = replaceRE "[ \t#]+$" "" $h -}}
+    {{- $title = strings.TrimSpace ($h | plainify) -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $title -}}
+  {{- with .File -}}
+    {{- $name := .ContentBaseName -}}
+    {{- if in (slice "readme" "index" "_index") (lower $name) -}}
+      {{- $name = path.Base (strings.TrimRight "/" .Dir) -}}
+    {{- end -}}
+    {{- $title = $name | humanize -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $title -}}
+  {{- $title = .Section | humanize -}}
+{{- end -}}
+{{- return $title -}}

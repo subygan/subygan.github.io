@@ -4,7 +4,7 @@ emoji: 🫂
 title: I thou
 description: Martin Buber
 date: 2026-04-18
-tags: ["book", "philosophy", ""]
+tags: ["book", "philosophy"]
 ---
 
 - God as an it.

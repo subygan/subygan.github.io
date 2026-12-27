@@ -3,28 +3,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Title -->
+  {{ $seoTitle := partial "seo-title.html" . }}
   {{ if .IsHome }}
   <title>{{ .Site.Title }} - Technical Writing & Life</title>
   {{ else if .Params.Title }}
   <title>{{ .Params.Title }} | {{ .Site.Params.author }} - Technical Writing</title>
   {{ else }}
-  <title>{{ .Title }} | {{ .Site.Params.author }}</title>
+  <title>{{ $seoTitle }} | {{ .Site.Params.author }}</title>
   {{ end }}
 
   <!-- Canonical URL -->
   <link rel="canonical" href="{{ .Permalink }}">
 
   <!-- Description -->
+  {{ $seoDesc := "" }}
   {{ if .Params.description }}
-  <meta name="description" content="{{ .Params.description }}">
-  <meta property="og:description" content="{{ .Params.description }}">
+    {{ $seoDesc = .Params.description }}
+  {{ else if and (eq .Kind "term") .Title }}
+    {{ $seoDesc = printf "Notes, essays, and technical writing tagged %s by Suriya Ganesh." (printf "%q" .Title) }}
+  {{ else if and (eq .Kind "taxonomy") .Title }}
+    {{ $seoDesc = printf "Browse %s on Suriya Ganesh's personal website: notes, essays, and technical writing by topic." (.Title | lower) }}
   {{ else if .Summary }}
-  <meta name="description" content="{{ .Summary | plainify | truncate 160 }}">
-  <meta property="og:description" content="{{ .Summary | plainify | truncate 160 }}">
+    {{ $seoDesc = .Summary | plainify | truncate 160 }}
   {{ else }}
-  <meta name="description" content="Suriya Ganesh's personal website featuring technical writing, essays, book notes, and life updates.">
-  <meta property="og:description" content="Suriya Ganesh's personal website featuring technical writing, essays, book notes, and life updates.">
+    {{ $seoDesc = "Suriya Ganesh's personal website featuring technical writing, essays, book notes, and life updates." }}
   {{ end }}
+  <meta name="description" content="{{ $seoDesc }}">
+  <meta property="og:description" content="{{ $seoDesc }}">
 
   <!-- Author & Keywords -->
   <meta name="author" content="Suriya Ganesh">
@@ -53,7 +58,7 @@
   {{ if .IsHome }}
   <meta property="og:title" content="{{ .Site.Title }} - Technical Writing & Life">
   {{ else }}
-  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:title" content="{{ $seoTitle }}">
   {{ end }}
   <meta property="og:site_name" content="{{ .Site.Title }}">
   <meta property="og:image" content="{{ $ogImage }}">
@@ -88,15 +93,9 @@
   {{ if .IsHome }}
   <meta name="twitter:title" content="{{ .Site.Title }} - Technical Writing & Life">
   {{ else }}
-  <meta name="twitter:title" content="{{ .Title }}">
+  <meta name="twitter:title" content="{{ $seoTitle }}">
   {{ end }}
-  {{ if .Params.description }}
-  <meta name="twitter:description" content="{{ .Params.description }}">
-  {{ else if .Summary }}
-  <meta name="twitter:description" content="{{ .Summary | plainify | truncate 160 }}">
-  {{ else }}
-  <meta name="twitter:description" content="Suriya Ganesh's personal website featuring technical writing, essays, book notes, and life updates.">
-  {{ end }}
+  <meta name="twitter:description" content="{{ $seoDesc }}">
   <meta name="twitter:image" content="{{ $ogImage }}">
 
   {{ if .Params.hasEncryptedContent }}
@@ -186,7 +185,7 @@
   {{- $articleLD := dict
       "@context" "https://schema.org"
       "@type" (cond (eq .Section "tech") "TechArticle" "Article")
-      "headline" .Title
+      "headline" $seoTitle
       "description" $articleDesc
       "author" $authorObj
       "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")

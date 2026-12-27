@@ -5,13 +5,16 @@
     {{ range .Params }}
     {{ $media := . }}
     {{ $mediaSrc := . }}
+    {{ $optimized := partial "optimized-image-src.html" (dict "src" . "page" $.Page) }}
     {{ $isVideo := false }}
     {{ $fileExtension := path.Ext . }}
     {{ if or (eq $fileExtension ".mp4") (eq $fileExtension ".webm") (eq $fileExtension ".ogg") }}
     {{ $isVideo = true }}
     {{ end }}
 
-    {{ if hasPrefix . "/assets/" }}
+    {{ if and $optimized (ne $optimized .) }}
+    {{ $mediaSrc = $optimized }}
+    {{ else if hasPrefix . "/assets/" }}
     {{ $resource := resources.Get (strings.TrimPrefix "/assets/" .) }}
     {{ if $resource }}
     {{ $mediaSrc = $resource.RelPermalink }}
