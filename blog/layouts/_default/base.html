@@ -7,7 +7,8 @@
 
       <div class="page-header-icon undefined"><span class="icon">{{ .Params.emoji }}</span></div>
       <h1 class="page-title">{{ .Title | lower }}</h1>
-      <p class="page-description">{{ .Description }}</p>
+      {{/* the about page keeps its description for search/meta only, so the page itself stays as it was */}}
+      <p class="page-description">{{ if ne .Params.schema "profile" }}{{ .Description }}{{ end }}</p>
     </header>
     {{ if .Params.date }}
     <p class="article-date">
