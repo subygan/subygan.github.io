@@ -2,9 +2,10 @@
 {{- $src := .Destination -}}
 {{- $title := .Title -}}
 {{- $caption := $title | default $alt -}}
+{{- $displaySrc := partial "optimized-image-src.html" (dict "src" $src "page" .Page) -}}
 
 <figure>
-  <img src="{{ $src | safeURL }}"
+  <img src="{{ $displaySrc | safeURL }}"
        alt="{{ $alt }}"
        {{- with $title }} title="{{ . }}"{{ end }}
        loading="lazy"

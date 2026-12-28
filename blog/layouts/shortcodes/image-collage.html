@@ -16,8 +16,11 @@
   {{ $img := strings.TrimSpace . }}
   {{ if ne $img "" }}
     {{ $imgSrc := $img }}
+    {{ $optimized := partial "optimized-image-src.html" (dict "src" $img "page" $.Page) }}
 
-    {{ if hasPrefix $img "/assets/" }}
+    {{ if and $optimized (ne $optimized $img) }}
+      {{ $imgSrc = $optimized }}
+    {{ else if hasPrefix $img "/assets/" }}
       {{ $resource := resources.Get (strings.TrimPrefix "/assets/" $img) }}
       {{ if $resource }}
         {{ $imgSrc = $resource.RelPermalink }}

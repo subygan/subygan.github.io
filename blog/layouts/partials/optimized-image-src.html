@@ -1,0 +1,48 @@
+{{- /*
+  Return a display-sized URL for a local raster image when Hugo can process it
+  and the result is smaller. Otherwise return the original src unchanged.
+
+  Input: dict "src" <image src> "page" <page>
+  Rules:
+  - never touch remote URLs, SVGs, GIFs, or unresolved paths
+  - only downscale when the image is wider than 1600px (content column is 800px, so 1600px is 2x)
+  - keep the original format; JPEG/WebP use quality 85
+  - keep the original if the processed file is not smaller
+*/ -}}
+{{- $src := .src | default "" -}}
+{{- $page := .page -}}
+{{- $out := $src -}}
+{{- if and $src (not (strings.HasPrefix $src "http")) (not (strings.HasPrefix $src "//")) (not (strings.HasPrefix $src "data:")) -}}
+  {{- $path := strings.TrimPrefix "/" (strings.TrimPrefix "./" $src) -}}
+  {{- $img := resources.Get $path -}}
+  {{- if and (not $img) $page -}}
+    {{- $base := path.Base $path -}}
+    {{- $matches := slice -}}
+    {{- range $page.Resources -}}
+      {{- if eq (path.Base .Name) $base -}}
+        {{- $matches = $matches | append . -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if eq (len $matches) 1 -}}
+      {{- $img = index $matches 0 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $img -}}
+    {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
+      {{- if gt .Width 1600 -}}
+        {{- $resized := false -}}
+        {{- if eq .MediaType.SubType "png" -}}
+          {{- $resized = .Resize "1600x" -}}
+        {{- else -}}
+          {{- $resized = .Resize "1600x q85" -}}
+        {{- end -}}
+        {{- with $resized -}}
+          {{- if lt (len .Content) (len $img.Content) -}}
+            {{- $out = .RelPermalink -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

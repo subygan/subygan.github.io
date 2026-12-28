@@ -22,6 +22,9 @@ module:
   # expose static files to Hugo's image processing (resources.Get)
   - source: static
     target: assets
+  # expose essay images stored beside content (not in a page bundle) to image processing
+  - source: content/essays/meme
+    target: assets/essays/meme
 
 staticDir:
   - static

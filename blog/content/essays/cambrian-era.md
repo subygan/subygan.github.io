@@ -4,7 +4,7 @@ emoji: 🦖
 title: Cambrian Era of Models
 description: accelerated evolution
 date: 2026-10-01
-tags: ["essay", "technology", "Machine Learning"]
+tags: ["essay", "technology", "machine-learning"]
 image: /assets/images/cambrian.jpg
 ---
 
