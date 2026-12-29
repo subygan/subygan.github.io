@@ -6,6 +6,7 @@
   "vars": {
     "DUOLINGO_USERNAME": "subygan",
     "MONKEYTYPE_USERNAME": "subygan",
+    "GITHUB_USERNAME": "subygan",
     "ALLOWED_ORIGINS": "https://subygan.com,https://www.subygan.com,https://subygan.github.io,http://localhost:1313",
     "TTL_SECONDS": "300"
   },
