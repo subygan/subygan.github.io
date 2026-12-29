@@ -6,6 +6,9 @@ date: 2023-06-03
 layout: base
 ---
 
+> Life is finding flow between order and chaos.
+> ― [Prabakaran](https://pracha.me/)
+
 >Angels appear as what you fear, devils appear as what you desire.
 > – Holly Herndon
 
