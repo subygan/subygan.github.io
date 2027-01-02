@@ -998,22 +998,137 @@
 
         preload(wrapped + 1);
         preload(wrapped - 1);
+        rememberLightboxIndex();
+      }
+
+      // History integration: opening the viewer pushes one history entry so the
+      // browser/phone back button closes the viewer instead of leaving the page.
+      const LB_HISTORY_KEY = "ilaLightbox";
+      let lbHistoryActive = false; // we are currently on the entry pushed for the viewer
+      let lbBackPending = false; // a UI close called history.back(); waiting for its popstate
+      let lbReopenAfterBack = false; // viewer reopened while that back() was still pending
+      let lbSavedScroll = 0;
+
+      function isLightboxOpen() {
+        return elLightbox.classList.contains("open");
+      }
+
+      function isLightboxHistoryState(st) {
+        return !!(st && typeof st === "object" && st[LB_HISTORY_KEY]);
+      }
+
+      function pushLightboxHistory() {
+        if (lbHistoryActive) return;
+        if (lbBackPending) {
+          // The previous UI close's history.back() hasn't landed yet; push once it has.
+          lbReopenAfterBack = true;
+          return;
+        }
+        try {
+          const base = history.state && typeof history.state === "object" ? history.state : {};
+          history.pushState(
+            Object.assign({}, base, { [LB_HISTORY_KEY]: true, ilaLightboxIdx: state.lightboxIdx }),
+            ""
+          );
+          lbHistoryActive = true;
+        } catch (err) {
+          lbHistoryActive = false;
+        }
+      }
+
+      function rememberLightboxIndex() {
+        if (!lbHistoryActive || lbBackPending) return;
+        if (!isLightboxHistoryState(history.state)) return;
+        try {
+          history.replaceState(
+            Object.assign({}, history.state, { ilaLightboxIdx: state.lightboxIdx }),
+            ""
+          );
+        } catch (err) {}
+      }
+
+      function restoreLightboxScroll() {
+        const y = lbSavedScroll;
+        // "instant" bypasses the page's smooth scroll-behavior.
+        window.scrollTo({ top: y, left: 0, behavior: "instant" });
+        requestAnimationFrame(() => window.scrollTo({ top: y, left: 0, behavior: "instant" }));
       }
 
       function openLightbox(idx, autoPlay = false) {
+        const wasOpen = isLightboxOpen();
+        if (!wasOpen) {
+          lbSavedScroll = window.scrollY || window.pageYOffset || 0;
+        }
         elLightbox.classList.add("open");
         elLightbox.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
         showLightboxPhoto(idx);
         if (autoPlay) startSlideshow();
+        if (!wasOpen) pushLightboxHistory();
       }
 
-      function closeLightbox() {
+      // Visually hide the viewer without touching history.
+      function hideLightbox() {
         stopSlideshow();
         elLightbox.classList.remove("open");
         elLightbox.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
         state.lightboxIdx = -1;
+        restoreLightboxScroll();
+      }
+
+      // UI close (close button, Escape, backdrop): hide, then consume the pushed
+      // history entry with history.back() so no stale entry is left behind.
+      function closeLightbox() {
+        if (!isLightboxOpen()) return;
+        hideLightbox();
+        if (lbHistoryActive && !lbBackPending) {
+          lbBackPending = true;
+          lbHistoryActive = false;
+          history.back();
+        }
+      }
+
+      window.addEventListener("popstate", (e) => {
+        if (lbBackPending) {
+          // Result of a UI close calling history.back(); viewer is already hidden.
+          lbBackPending = false;
+          lbHistoryActive = false;
+          if (lbReopenAfterBack) {
+            lbReopenAfterBack = false;
+            if (isLightboxOpen()) {
+              pushLightboxHistory();
+              return;
+            }
+          }
+          if (isLightboxOpen()) hideLightbox();
+          restoreLightboxScroll();
+          return;
+        }
+        if (isLightboxHistoryState(e.state)) {
+          // Forward navigation back onto the viewer entry: reopen it.
+          lbHistoryActive = true;
+          if (!isLightboxOpen()) {
+            const idx = Number.isInteger(e.state.ilaLightboxIdx) ? e.state.ilaLightboxIdx : 0;
+            lbSavedScroll = window.scrollY || window.pageYOffset || 0;
+            openLightboxFromHistory(idx);
+          }
+          return;
+        }
+        // Back navigation away from the viewer entry: close and stay on the page.
+        if (isLightboxOpen() || lbHistoryActive) {
+          lbHistoryActive = false;
+          if (isLightboxOpen()) hideLightbox();
+          else restoreLightboxScroll();
+        }
+      });
+
+      function openLightboxFromHistory(idx) {
+        elLightbox.classList.add("open");
+        elLightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        const n = state.filtered.length;
+        showLightboxPhoto(n ? Math.min(Math.max(idx, 0), n - 1) : 0);
       }
 
       const SLIDE_MS = 4500;
@@ -1127,6 +1242,13 @@
       renderMonthPills();
       computeFiltered();
       renderGallery();
+
+      // Reload while the viewer was open: the current entry is the viewer entry.
+      // Show the gallery closed and step back onto the plain gallery entry, so
+      // the next back press leaves the page as usual instead of hitting a dead entry.
+      if (isLightboxHistoryState(history.state)) {
+        history.back();
+      }
     })();
   </script>
 </body>
